@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muito Murro Aqui — MMA</title>
+<link rel="icon" type="image/png" href="assets/img/logos/logo_punho.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #050505;
+    --black2: #0a0a0a;
+    --red: #A12B2B;
+    --red-dark: #3B0000;
+    --red-glow: rgba(161, 43, 43, 0.35);
+    --red-mid: #7a1f1f;
+    --gold: #C8A84B;
+    --white: #FFFFFF;
+    --gray: #1A1A1A;
+    --gray2: #2a2a2a;
+    --gray3: #444;
+    --text-muted: #888;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8, 1, 1, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    height: 80px; 
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 2rem 0 2.5rem;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid rgba(161,43,43,0.25);
+  }
+  nav.solid {
+    background: var(--red);
+    border-bottom-color: transparent;
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    justify-content: flex-end;
+    padding-right: 6.5rem;
+  }
+  .nav-group.right {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: 6.5rem;
+  }
+
+    .nav-logo-img {
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; text-decoration: none;
+  }
+  .nav-logo-image {
+    height: 80px; 
+    width: auto; 
+    object-fit: contain;
+    transition: transform 0.2s, opacity 0.2s;
+    filter: drop-shadow(0 0 8px rgba(161,43,43,0.5));
+  }
+  .nav-logo-image:hover { 
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+
+  .nav-link {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+    white-space: nowrap;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: #fff;
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+  .nav-link:hover { color: #fff; }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  .nav-search {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin-left: 2.5rem;
+  }
+  .nav-search:hover { color: #fff; }
+
+  /* ===== HERO ===== */
+  .hero {
+    margin-top: 80px;
+    height: calc(100vh - 90px);
+    min-height: 540px;
+    background: linear-gradient(105deg, #050505 0%, #1a0000 40%, #3B0000 70%, #050505 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: clamp(120px, 18vw, 260px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: rgba(161,43,43,0.06);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-silhouette {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 1rem;
+  }
+  .hero-silhouette.right { justify-content: flex-start; }
+
+  .hero-center {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 3rem 2rem;
+  }
+
+  .hero-fist {
+    width: 90px;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 40px rgba(161,43,43,0.7));
+  }
+
+  .hero-logo-main {
+    text-align: center;
+  }
+  .hero-logo-main .line1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    line-height: 0.9;
+    display: block;
+  }
+  .hero-logo-main .line2 {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 400;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    display: block;
+    margin-top: 0.5rem;
+  }
+  .hero-logo-main .line3 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--red);
+    line-height: 0.9;
+    display: block;
+    filter: drop-shadow(0 0 25px rgba(161,43,43,0.5));
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--red);
+    opacity: 0.6;
+  }
+
+  /* Silhouettes SVG */
+  .sil-left svg, .sil-right svg {
+    height: clamp(260px, 40vh, 480px);
+    width: auto;
+  }
+
+  /* ===== SECTION LABEL ===== */
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== EM DESTAQUE ===== */
+  .destaque-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .destaque-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  /* Atleta card */
+  .atleta-card {
+    background: var(--gray);
+    border: 1px solid var(--gray2);
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: border-color 0.3s;
+  }
+  .atleta-card:hover { border-color: var(--red); }
+
+  .atleta-card-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #0a0a0a 0%, #200000 100%);
+  }
+ .atleta-card-img-area {
+    position: absolute;
+    right: 0;
+    top: 0; 
+    width: 50%;        
+    height: 100%;
+    overflow: hidden;  
+    z-index: 1;
+}
+  .atleta-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.12;
+  }
+  .atleta-card-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    width: 60%;
+  }
+  .atleta-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: #fff;
+    padding: 3px 10px;
+    margin-bottom: 1rem;
+  }
+  .atleta-name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.92;
+    margin-bottom: 0.75rem;
+    color: #fff;
+  }
+  .atleta-name-flag {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+.atleta-flag-img {
+display: none !important;
+}
+.atleta-flag-bg {
+  position: absolute;
+  top: 0;
+  right: 5;           
+  width: 100%;        
+  height: 100%;       
+  object-fit: cover;  
+  object-position: right; 
+  opacity: 0.45;     
+  z-index: 1;
+  pointer-events: none;
+  filter: saturate(0.8); /* Cores mais vivas que antes */
+}
+  .atleta-cat {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .atleta-desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1.5rem;
+    max-width: 320px;
+  }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #8a1f1f; transform: translateY(-1px); }
+
+  /* Side cards stack */
+  .side-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .side-card {
+    background: var(--gray);
+    border: 1px solid var(--gray2);
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .side-card:first-child {
+    border-top: 1px solid var(--gray2);
+  }
+  .side-card:hover { border-color: var(--red); background: #1f1414; }
+  .side-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .side-card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .side-card-chevron {
+    color: var(--red);
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .side-card.open .side-card-chevron { transform: rotate(180deg); }
+  .side-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding-top 0.25s;
+  }
+  .side-card.open .side-card-body { max-height: 300px; padding-top: 1rem; }
+  .side-card-body p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1rem;
+  }
+  .btn-outline {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 7px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--red); color: #fff; }
+
+  .side-card-meta {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ===== NAV CARDS SECTION ===== */
+  .navcards-section {
+    border-top: 1px solid var(--gray2);
+    border-bottom: 1px solid var(--gray2);
+    background: var(--black2);
+    padding: 4rem 2rem;
+  }
+  .navcards-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .navcards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gray2);
+    border: 1px solid var(--gray2);
+    margin-top: 2rem;
+  }
+  .navcard {
+    background: var(--black2);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: background 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .navcard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--red);
+    transition: height 0.3s;
+  }
+  .navcard:hover { background: #110808; }
+  .navcard:hover::before { height: 100%; }
+  .navcard-icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+    opacity: 0.7;
+  }
+  .navcard-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    line-height: 1;
+  }
+  .navcard-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .navcard-cta {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-top: 0.5rem;
+    transition: letter-spacing 0.25s;
+  }
+  .navcard:hover .navcard-cta { letter-spacing: 0.3em; }
+
+  /* ===== INSTAGRAM SECTION ===== */
+  .ig-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .ig-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+  }
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .ig-card {
+    aspect-ratio: 1;
+    background: var(--gray);
+    border: 1px solid var(--gray2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ig-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(161,43,43,0);
+    transition: background 0.25s;
+  }
+  .ig-card:hover { border-color: var(--red); transform: scale(1.02); }
+  .ig-card:hover::after { background: rgba(161,43,43,0.1); }
+  .ig-icon {
+    opacity: 0.25;
+    font-size: 2rem;
+  }
+  .ig-card-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .ig-cta-wrap {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--gray2);
+    background: #040404;
+    padding: 1.5rem 2.5rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; 
+  }
+  .footer-fist-img {
+    height: 50px; 
+    width: auto;
+    object-fit: contain;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px rgba(161,43,43,0.3));
+    transition: opacity 0.3s ease;
+  }
+  .footer-fist-img:hover {
+    opacity: 1;
+  }
+  .footer-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .footer-text strong {
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .footer-social-link {
+    color: var(--text-muted);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+  }
+  .footer-social-link:hover { color: var(--red); }
+  .footer-copy {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #333;
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid #141414;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gray2);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+    line-height: 1;
+  }
+  .section-title span { color: var(--red); }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.35;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll-hint span {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+
+  /* ===== HERO LOGO IMAGE ===== */
+  .hero-logo-img {
+    width: clamp(220px, 35vw, 420px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(161,43,43,0.5));
+    margin-bottom: 0.5rem;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease; 
+    cursor: default;
+  }
+  .hero-logo-img:hover {
+    transform: scale(1.08); 
+    filter: drop-shadow(0 0 50px rgba(161,43,43,0.8)); 
+  }
+.hero-sil-img {
+    height: clamp(350px, 60vh, 650px);
+    width: auto;
+    object-fit: contain;
+    opacity: 0.45; 
+    mix-blend-mode: screen;
+    transition: transform 0.5s ease, opacity 0.3s ease, filter 0.3s ease;
+    cursor: default;
+  }
+  .hero-sil-img:hover {
+    opacity: 0.8; 
+    transform: scale(1.05); 
+    filter: brightness(1.2) drop-shadow(0 0 20px rgba(161,43,43,0.4)); 
+  }
+  /* hero-center adjustments for image logo */
+  .hero-center {
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+  /* Red accent line decoration */
+  .red-line {
+    width: 40px;
+    height: 3px;
+    background: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ===== NAV DROPDOWN ===== */
+  .nav-link-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5,1,1,0.97);
+    border: 1px solid rgba(161,43,43,0.35);
+    border-top: 2px solid var(--red);
+    min-width: 220px;
+    padding: 0.5rem 0;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease 0.28s;
+  }
+  .nav-link-wrap::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    height: 12px;
+  }
+  .nav-link-wrap:hover .nav-dropdown,
+  .nav-dropdown:hover {
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .nav-dd-link {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 0.6rem 1.25rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-dd-link:hover {
+    background: rgba(161,43,43,0.2);
+    color: #fff;
+  }
+
+  /* ===== ATLETA TORSO IMG ===== */
+.atleta-torso-img {
+  position: absolute;
+  bottom: 0;
+  right: 2%;        
+  height: 88%;      
+  width: auto;
+  max-width: 110%;   
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(-15px 0 30px rgba(0,0,0,0.8));
+  z-index: 2;
+  transition: transform 0.4s ease;
+}
+  .atleta-card:hover .atleta-torso-img {
+    transform: scale(1.03) translateY(-4px);
+    filter: drop-shadow(-8px 0 32px rgba(161,43,43,0.4));
+  }
+
+  /* ===== CARD DESTAQUE: ESTILO REFERÊNCIA ===== */
+
+  /* Layout do card — altura e padding justos */
+  .atleta-card {
+    min-height: 420px !important;
+    background: #0d0303 !important;
+  }
+
+  /* Gradiente lateral — área de texto protegida */
+  .atleta-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right,
+      rgba(8,1,1,1)   0%,
+      rgba(8,1,1,0.98) 48%,
+      rgba(8,1,1,0.7)  55%,
+      rgba(0,0,0,0)    72%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+  .atleta-card-content { z-index: 2; width: 56%; padding: 1.5rem 1.5rem 1.75rem; }
+  .atleta-card-img-area {
+  position: absolute;
+  right: 0;
+  top: -10%; 
+  width: 100%;
+  height: 110%;
+  overflow: visible; 
+  z-index: 0;
+  }
+
+  /* TAG "Atleta da Semana" */
+  .atleta-tag {
+    background: var(--red) !important;
+    font-size: 0.62rem !important;
+    letter-spacing: 0.22em !important;
+    padding: 4px 12px !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  /* NOME — gigante, estilo UFC */
+  .atleta-name {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem) !important;
+    font-weight: 900 !important;
+    line-height: 0.88 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  /* BANDEIRA como fundo na img-area — atrás do atleta */
+  .atleta-flag-bg {
+    position: absolute;
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.7;
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(1px) saturate(0.5);
+  }
+
+  /* DIVISÃO + TÍTULO */
+  .atleta-cat {
+    font-family: var(--font-display) !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: var(--gold) !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* RECORD — grande, limpo */
+  .atleta-record-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+  }
+  .record-num {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #3ecf5e;        /* verde vitórias */
+    line-height: 1;
+  }
+  .record-num.record-l { color: var(--red); }
+  .record-num.record-d { color: var(--text-muted); }
+  .record-sep {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gray3);
+    line-height: 1;
+    margin: 0 0.1rem;
+  }
+
+  /* DESCRIÇÃO */
+  .atleta-desc {
+    font-size: 0.85rem !important;
+    line-height: 1.6 !important;
+    color: rgba(255,255,255,0.6) !important;
+    margin-bottom: 1.5rem !important;
+    max-width: 300px !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="main-nav">
+  <div class="nav-group">
+    <div class="nav-link-wrap">
+      <a href="#" class="nav-link">Atletas</a>
+      <div class="nav-dropdown">
+        <a href="rankings.html" class="nav-dd-link">Rankings e Campeões</a>
+        <a href="historico-campeoes.html" class="nav-dd-link">Histórico de Campeões</a>
+        <a href="lendas.html" class="nav-dd-link">Lendas do UFC</a>
+        <a href="todos-atletas.html" class="nav-dd-link">Todos os Lutadores</a>
+      </div>
+    </div>
+    <a href="#" class="nav-link">Estilos</a>
+    <a href="#" class="nav-link">UFC</a>
+  </div>
+
+  <a href="index.html" class="nav-logo-img"><img src="assets/img/logos/logo_escrito.png" alt="Muito Murro Aqui" class="nav-logo-image" onerror="this.style.display='none'"></a>
+
+  <div class="nav-group right">
+    <a href="#" class="nav-link">Notícias</a>
+    <a href="#" class="nav-link">Eventos</a>
+    <a href="#" class="nav-link">Sobre Nós</a>
+    <button class="nav-search" aria-label="Buscar">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-text">MMA</div>
+
+  <div class="hero-inner">
+    <!-- Silhoueta esquerda -->
+    <div class="hero-silhouette sil-left">
+      <img src="assets/img/utility_images/silhueta_chute.png" alt="" class="hero-sil-img" onerror="this.style.display='none'">
+    </div>
+
+    <!-- Centro -->
+    <div class="hero-center">
+      <img src="assets/img/logos/logo_punho_escrito.png" alt="Muito Murro Aqui" class="hero-logo-img" onerror="this.style.opacity='0.3'">
+      <div class="hero-divider"></div>
+    </div>
+
+    <!-- Silhueta direita -->
+    <div class="hero-silhouette sil-right right">
+      <img src="assets/img/utility_images/silhueta_soco.png" alt="" class="hero-sil-img" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Rolar</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ===== EM DESTAQUE ===== -->
+<section class="destaque-section">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Atualizado semanalmente</p>
+      <h2 class="section-title">Em <span>Destaque</span></h2>
+    </div>
+  </div>
+
+  <div class="destaque-grid">
+
+    <!-- Atleta em destaque -->
+    <div class="atleta-card">
+      <div class="atleta-card-bg"></div>
+      <div class="atleta-card-img-area">
+        <!-- Bandeira atrás do atleta -->
+        <img
+          src="assets/img/flags/ru.png"
+          alt=""
+          class="atleta-flag-bg"
+          onerror="this.style.display='none'"
+        >
+        <img
+          src="assets/img/atletas/torso/islam_makhachev.torso.png"
+          alt="Islam Makhachev"
+          class="atleta-torso-img"
+          onerror="this.style.opacity='0'; this.nextElementSibling.style.display='flex'"
+        >
+        <div class="atleta-placeholder" style="display:none">
+          <svg width="220" height="360" viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg" fill="#fff" opacity="0.12">
+            <ellipse cx="110" cy="40" rx="30" ry="32"/>
+            <rect x="80" y="72" width="60" height="110" rx="18"/>
+            <rect x="48" y="80" width="22" height="90" rx="11" transform="rotate(8 48 80)"/>
+            <rect x="152" y="80" width="22" height="90" rx="11" transform="rotate(-8 152 80)"/>
+            <rect x="82" y="175" width="28" height="115" rx="14" transform="rotate(-4 82 175)"/>
+            <rect x="112" y="175" width="28" height="115" rx="14" transform="rotate(4 112 175)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="atleta-card-content">
+        <span class="atleta-tag">&#9733; Atleta da Semana</span>
+
+        <!-- Nome + Bandeira lado a lado -->
+        <div class="atleta-name-flag">
+          <h3 class="atleta-name">Islam<br>Makhachev</h3>
+        </div>
+
+        <!-- Divisão e título -->
+        <p class="atleta-cat">&#9654; Peso Leve &mdash; Campeão UFC &middot; P4P #1</p>
+
+        <!-- Record: verde-vermelho-cinza -->
+        <div class="atleta-record-bar">
+          <span class="record-num">28</span>
+          <span class="record-sep">-</span>
+          <span class="record-num record-l">1</span>
+          <span class="record-sep">-</span>
+          <span class="record-num record-d">0</span>
+        </div>
+
+        <p class="atleta-desc">Performance dominante no UFC 311 consolida a posição do campeão como o número um do ranking libra por libra. Quinta defesa de cinturão com grappling asfixiante e controle total do octógono.</p>
+
+        <a href="#" class="btn-primary">Ver Ficha Completa &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Cards laterais -->
+    <div class="side-cards">
+
+      <!-- Resumo do card -->
+      <div class="side-card" onclick="toggleCard(this)">
+        <div class="side-card-header">
+          <div>
+            <p class="side-card-title">Resumo do Card do Fim de Semana</p>
+            <p class="side-card-meta">UFC Fight Night &bull; Sábado passado</p>
+          </div>
+          <span class="side-card-chevron">&#8964;</span>
+        </div>
+        <div class="side-card-body">
+          <p>O último card trouxe resultados surpreendentes na co-main com nocaute no segundo round. A luta principal foi encerrada por finalização no terceiro, com o challenger submetendo o favorito da casa.</p>
+          <a href="#" class="btn-outline">Saber Mais &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Notícias da semana -->
+      <div class="side-card" onclick="toggleCard(this)">
+        <div class="side-card-header">
+          <div>
+            <p class="side-card-title">Notícias da Semana</p>
+            <p class="side-card-meta">Rumores &bull; Rankings &bull; Anúncios</p>
+          </div>
+          <span class="side-card-chevron">&#8964;</span>
+        </div>
+        <div class="side-card-body">
+          <p>Novo matchup anunciado para o UFC 315. Lesão tira favorito do card de junho. Mudança no ranking peso-médio após resultado do sábado. Contender Series começa em julho com 20 vagas disponíveis.</p>
+          <a href="#" class="btn-outline">Ver Todas &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Próximo evento -->
+      <div class="side-card" onclick="toggleCard(this)">
+        <div class="side-card-header">
+          <div>
+            <p class="side-card-title">Próximo Evento</p>
+            <p class="side-card-meta">UFC 315 &bull; Este sábado</p>
+          </div>
+          <span class="side-card-chevron">&#8964;</span>
+        </div>
+        <div class="side-card-body">
+          <p><strong style="color:#fff">Main Event:</strong> Belal Muhammad vs Jack Della Maddalena — cinturão peso-meio-médio em jogo. <strong style="color:#fff">Co-Main:</strong> Valentina Shevchenko vs Manon Fiorot. ESPN às 23h (horário de Brasília).</p>
+          <a href="#" class="btn-outline">Ver Prévia &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCOS DE NAVEGAÇÃO ===== -->
+<section class="navcards-section">
+  <div class="navcards-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Explore o site</p>
+        <h2 class="section-title">O que você <span>encontra aqui</span></h2>
+      </div>
+    </div>
+
+    <div class="navcards-grid">
+
+      <a href="#" class="navcard">
+        <div class="navcard-icon">&#9651;</div>
+        <p class="navcard-title">Atletas</p>
+        <p class="navcard-sub">Diretório completo de lutadores — campeões, lendas, Hall of Famers e todos os ranqueados por divisão.</p>
+        <p class="navcard-cta">Explorar &rarr;</p>
+      </a>
+
+      <a href="#" class="navcard">
+        <div class="navcard-icon">&#9661;</div>
+        <p class="navcard-title">Estilos</p>
+        <p class="navcard-sub">Enciclopédia de artes marciais aplicadas ao MMA — origens, técnicas, principais representantes e federações.</p>
+        <p class="navcard-cta">Ver Estilos &rarr;</p>
+      </a>
+
+      <a href="#" class="navcard">
+        <div class="navcard-icon">&#9670;</div>
+        <p class="navcard-title">UFC</p>
+        <p class="navcard-sub">História, regras, divisões de peso, octógono, eras e tudo sobre a maior organização de MMA do mundo.</p>
+        <p class="navcard-cta">Entrar &rarr;</p>
+      </a>
+
+      <a href="#" class="navcard">
+        <div class="navcard-icon">&#9632;</div>
+        <p class="navcard-title">Notícias</p>
+        <p class="navcard-sub">Resumos semanais, matérias de fundo, análises táticas e recaps de cards históricos e recentes.</p>
+        <p class="navcard-cta">Ler &rarr;</p>
+      </a>
+
+      <a href="#" class="navcard">
+        <div class="navcard-icon">&#9671;</div>
+        <p class="navcard-title">Eventos</p>
+        <p class="navcard-sub">Cards futuros com análises e previsões. Recaps completos dos eventos passados com resultados e estatísticas.</p>
+        <p class="navcard-cta">Ver Eventos &rarr;</p>
+      </a>
+
+      <a href="#" class="navcard">
+        <div class="navcard-icon">&#9633;</div>
+        <p class="navcard-title">Sobre Nós</p>
+        <p class="navcard-sub">Missão, pilares e propósito do projeto. O que é o Muito Murro Aqui e por que construímos isso.</p>
+        <p class="navcard-cta">Conhecer &rarr;</p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="ig-section">
+  <div class="ig-header">
+    <div>
+      <p class="section-label">Siga o projeto</p>
+      <h2 class="section-title">Últimos Posts no <span>Instagram</span></h2>
+    </div>
+    <a href="#" class="btn-outline">Ver Perfil Completo &rarr;</a>
+  </div>
+
+  <div class="ig-grid">
+    <div class="ig-card">
+      <div class="ig-icon">&#9670;</div>
+      <span class="ig-card-label">Em breve</span>
+    </div>
+    <div class="ig-card">
+      <div class="ig-icon">&#9670;</div>
+      <span class="ig-card-label">Em breve</span>
+    </div>
+    <div class="ig-card">
+      <div class="ig-icon">&#9670;</div>
+      <span class="ig-card-label">Em breve</span>
+    </div>
+    <div class="ig-card">
+      <div class="ig-icon">&#9670;</div>
+      <span class="ig-card-label">Em breve</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/logos/logo_punho.png" alt="MMA" class="footer-fist-img" onerror="this.style.display='none'">
+      <p class="footer-text">
+        <strong>Muito Murro Aqui</strong><br>
+        portal editorial e enciclopédico de MMA
+      </p>
+    </div>
+
+    <div class="footer-socials">
+      <!-- Instagram -->
+      <a href="#" class="footer-social-link" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <!-- X / Twitter -->
+      <a href="#" class="footer-social-link" aria-label="X / Twitter">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<p class="footer-copy">&copy; 2025 Muito Murro Aqui &mdash; Todos os direitos reservados</p>
+
+<script>
+function toggleCard(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.side-card').forEach(c => c.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+// Navbar: fica sólida quando mouse está no topo da tela (dentro de 80px)
+const nav = document.getElementById('main-nav');
+document.addEventListener('mousemove', function(e) {
+  if (e.clientY < 80) {
+    nav.classList.add('solid');
+  } else {
+    nav.classList.remove('solid');
+  }
+});
+// Também fica sólida ao hover direto na nav
+nav.addEventListener('mouseenter', () => nav.classList.add('solid'));
+nav.addEventListener('mouseleave', (e) => {
+  if (e.clientY >= 80) nav.classList.remove('solid');
+});
+</script>
+
+</body>
+</html>
